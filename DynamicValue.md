@@ -6,6 +6,15 @@ Tracks and resolves values dynamically from various sources into `.value`.
 
 ---
 
+## Table of Contents
+- [Initialization](#1-initialization)
+- [Attributes](#2-attributes)
+- [Methods](#3-methods)
+- [Examples](#4-examples)
+- [Related](#5-related)
+
+---
+
 ## 1. Initialization
 
 ```python
@@ -112,3 +121,11 @@ DynamicValue(200).value
 # -> 200
 
 ```
+
+---
+
+## 5. Related
+
+- [AnimatedValues](../AnimatedValues)
+- [pg_extended.Types](../Types)
+
