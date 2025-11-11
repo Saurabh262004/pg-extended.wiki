@@ -149,5 +149,5 @@ anim.trigger()
 
 ## 6. Related
 
-- [DynamicValue](../DynamicValue)
-- [pg_extended.Types](../Types)
+- [DynamicValue](DynamicValue)
+- [Types](Types)
