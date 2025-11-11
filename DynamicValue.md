@@ -126,6 +126,6 @@ DynamicValue(200).value
 
 ## 5. Related
 
-- [AnimatedValues](AnimatedValues)
+- [AnimatedValue](AnimatedValue)
 - [Types](Types)
 
