@@ -1,6 +1,1 @@
-## This is pg-extended Wiki
-
-
-Index :
-
-- [Classes](Classes)
+## Welcome to the pg-extended wiki!
