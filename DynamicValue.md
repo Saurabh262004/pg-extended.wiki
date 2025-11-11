@@ -45,7 +45,7 @@ DynamicValue(ref, lookup=None, args=None, percent=None)
 
 ## 3. Methods
 
-| Method | Description |
+| Method | Purpose |
 |---------|----------|
 | `_IFPer()` | Gets % of numeric ref. |
 | `_dictLookup()` | Gets value by key. |
