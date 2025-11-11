@@ -114,21 +114,21 @@ while anim.animStart is not None:
     time.sleep(0.1)
 ```
 
-### Example - Ease Out Animation
+### Example : Ease Out Animation
 
 ```python
 anim = AnimatedValue([DynamicValue(0), DynamicValue(300)], duration=1500, interpolation='easeOut')
 anim.trigger()
 ```
 
-### Example - Alternating Infinite Animation
+### Example : Alternating Infinite Animation
 
 ```python
 anim = AnimatedValue([DynamicValue(0), DynamicValue(100)], duration=1000)
 anim.trigger(alternate=True, repeats=-1)
 ```
 
-### Example - Custom Interpolation
+### Example : Custom Interpolation
 
 ```python
 def bounceEase(start, end, t):
