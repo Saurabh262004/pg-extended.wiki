@@ -1,189 +1,114 @@
-# `DynamicValue`
+# DynamicValue
 
-`DynamicValue` is used to track values from almost all the sources and store them in the `.value` property.
+> A dynamic value resolver for flexible data references, percentages, and callable sources.
 
-<hr style="height:1px; border:none;"/>
-
-## 1. Initialization : `ref, lookup, args, percent`
-
-- ### `ref`
-
-Type : `int | float | dict | AnyObject | CallableLike | str | DynamicValue | AnimatedValue`
-
-references for custom types:
-- [AnyObject](https://github.com/Saurabh262004/pg-extended/wiki/AnyObject)
-- [CallableLike](https://github.com/Saurabh262004/pg-extended/wiki/CallableLike)
-
-Description :  
-- This is the object (reference) that is tracked to resolve the dynamic value.
+Tracks and resolves values dynamically from various sources into `.value`.
 
 ---
 
-- ### `lookup`
+## 1. Initialization
 
-Type : `str`
+```python
+DynamicValue(ref, lookup=None, args=None, percent=None)
+```
 
-Description :  
-- If this value is provided and the reference could not be identified as any other type than: `AnyObject`, it is assumed that the provided reference is an object with attributes.
-- `lookup` is then used to get the attribute value for that object.
-- If the reference is identified as a `dict`, this value is used as a key for the reference.
-
----
-
-- ### `args`
-
-Type : `dict[str, Any]`
-
-Description :  
-- If the reference is a `CallableLike`, these arguments are passed to the callable if provided.
-
----
-
-- ### `percent`
-
-Type : `int | float`
-
-Description :  
-- If provided, takes that much percent value o the retried value.
+| Param | Type | Description |
+|-------|------|-------------|
+| `ref` | `int \| float \| dict \| AnyObject \| CallableLike \| str \| DynamicValue \| AnimatedValue` | The source to track. |
+| `lookup` | `str` | Used as key (for `dict`) or attribute name (for objects). |
+| `args` | `dict[str, Any]` | Arguments passed if `ref` is callable. |
+| `percent` | `int \| float` | Percentage of the resolved value. |
 
 ---
 
 ## 2. Attributes
 
-- ### `.reference` :
-
-Description :
-- Stores the reference to resolve the value from, `ref` parameter from initialization.
-
----
-
-- ### `.lookup` :
-
-Description :
-- Stores the lookup value to look for class attributes, `lookup` parameter from initialization.
+| Attribute | Description |
+|------------|--------------|
+| `.reference` | Original reference (`ref`). |
+| `.lookup` | Lookup key or attribute name. |
+| `.args` | Callable arguments. |
+| `.percent` | Percent modifier. |
+| `.value` | Final resolved value. |
+| `.resolveValue` | Method used to resolve `.value`. |
 
 ---
 
-- ### `.args` :
+## 3. Methods (Resolution Types)
 
-Description :
-- Stores the arguments for callable, `args` parameter from initialization.
-
----
-
-- ### `percent` :
-
-Description :`
-- Stores the percent value to get of the resolved value from the reference, `percent` parameter from initialization.
-
----
-
-- ### `value` :
-
-Type : `Any`
-
-Description :
-- Stores the resolved value from the reference.
+| Method | Purpose |
+|---------|----------|
+| `_IFPer()` | Gets % of numeric ref. |
+| `_dictLookup()` | Gets value by key. |
+| `_dictLookupPer()` | Gets % of dict value. |
+| `_CV()` | Resolves from another `DynamicValue` / `AnimatedValue`. |
+| `_CVPer()` | Gets % of another dynamic value. |
+| `_call()` | Calls a callable ref. |
+| `_callPer()` | Gets % of callable result. |
+| `_callArgs()` | Calls the reference with keyword arguments (args) and stores the result. |
+| `_callArgsPer()` | Gets a percentage of a callable’s result when called with arguments. |
+| `_objLookup()` | Looks up an attribute (`lookup`) from an object reference. |
+| `_objLookupPer()` | Gets a percentage of an object’s attribute value. |
+| `_direct()` | Directly assigns the reference itself as the value. |
+| `assignResolveMethod()` | Determines which `_resolve` method to use based on the type and properties of the reference |
 
 ---
 
-- ### `resolveValue` :
+## 4. Examples
 
-Type : `CallableLike`
+```python
 
-Description :  
-- Stores the assigned method for resolving value from the reference.  
-- It is can be used externally to quickly resolve the dynamic value.
+# _IFPer
+DynamicValue(200, percent=50).value
+# -> 100
 
----
+# _dictLookup
+DynamicValue({'a': 200}, 'a').value
+# -> 200
 
-## 3. Methods
+# _dictLookupPer
+DynamicValue({'a': 200}, 'a', percent=50).value
+# -> 100
 
-- ### `_IFPer()`
+# _CV
+DynamicValue(DynamicValue({'a': 200}, 'a')).value
+# -> 200
 
-Parameters : None
+# _CVPer
+DynamicValue(DynamicValue({'a': 200}, 'a'), percent=50).value
+# -> 100
 
-Return Type : `None`
+# _call
+DynamicValue(lambda: 200 + 200).value
+# -> 400
 
-Description :
-- Used to get n% value from the reference if the reference is either `int` or `float` and the `percent` parameter is provided.
-- Example : if `ref=50`, `percent=25` : `.value` resolves to `12.5`.
+# _callPer
+DynamicValue(lambda: 200 + 200, percent=50).value
+# -> 200
 
----
+# _callArgs
+DynamicValue(lambda a: a + a, args={'a': 200}).value
+# -> 400
 
-- ### `_dictLookup()`
+# _callArgsPer
+DynamicValue(lambda a: a + a, args={'a': 200}, percent=50).value
+# -> 200
 
-Parameters : None
 
-Return Type : `None`
+# _objLookup
+class MyClass:
+  def __init__(self):
+    self.a = 200
 
-Description :
-- Used to get value by key if the reference is a `dict` and the `lookup` parameter is provided.
-- Example : if `ref={'val': 50}`, `lookup='val'` : `.value` resolves to `50`.
+DynamicValue(MyClass(), 'a').value
+# -> 200
 
----
+# _objLookupPer
+DynamicValue(MyClass(), 'a', percent=50).value
+# -> 100
 
-- ### `_dictLookupPer()`
+# _direct
+DynamicValue(200).value
+# -> 200
 
-Parameters : None
-
-Return Type : `None`
-
-Description :
-- Used to get n% values from the reference value if the reference is a `dict`, `lookup` is provided, and `percent` is provided.
-- Example : if `ref={'val': 50}`, `lookup='val'`, `percent=50` : `.value` resolves to `25`.
-
----
-
-- ### `_CV()`
-
-Parameters : None
-
-Return Type : `None`
-
-Description :
-- Used to get value from another `DynamicValue` or `AnimatedValue`.
-- It first resolves reference's value, then get's it's own value from it.
-- Example : if `ref=DynamicValue(100, percent=25)` : `.value` resolves to `25`.
-
----
-
-- ### `_CVPer()`
-
-Parameters : None
-
-Return Type : `None`
-
-Description :
-- Used to get n% value from another `DynamicValue` or `AnimatedValue`.
-- It first resolves reference's value, then get's the provided percentn value from the `reference.value`.
-- Example : if `ref=DynamicValue(100, percent=25)`, `percent=50` : `.value` resolves to `12.5`.
-
----
-
-- ### `_call()`
-
-Parameters : None
-
-Return Type : `None`
-
-Description :
-- Just calls the reference if it's a `CallableLike` without passing any arguments and assigns the returned value to `.value`
-- Example : if `ref=lambda: 10 + 10` : `.value` resolves to `20`.
-
----
-
-- ### `_callPer()`
-
-Parameters : None
-
-Return Type : `None`
-
-Description :
-- Calls the reference if it's a `CallableLike` without passing any arguments and get's n% from the returned value.
-- Example : if `ref=lambda: 10 + 10`, `percent=10` : `.value` resolves to 2
-
----
-
-## 4. Usage / Examples
-
+```
