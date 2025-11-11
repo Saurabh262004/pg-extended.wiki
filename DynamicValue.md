@@ -34,7 +34,7 @@ DynamicValue(ref, lookup=None, args=None, percent=None)
 
 ---
 
-## 3. Methods (Resolution Types)
+## 3. Methods
 
 | Method | Purpose |
 |---------|----------|
