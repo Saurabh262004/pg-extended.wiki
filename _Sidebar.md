@@ -5,4 +5,6 @@
 - [DynamicValue](DynamicValue)
 
 - [AnimatedValue](AnimatedValue)
+
+- [Types](Types)
 ---
