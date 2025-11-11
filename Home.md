@@ -3,4 +3,4 @@
 
 Index :
 
-- [Classes](DynamicValue)
+- [Classes](Classes)
