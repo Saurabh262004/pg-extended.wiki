@@ -1,6 +1,6 @@
 # AnimatedValue
 
-> Animates between multiple [`DynamicValue`](../DynamicValue) instances over time with support for easing, repetition, alternation, and custom interpolation.
+> Animates between multiple [`DynamicValue`](DynamicValue) instances over time with support for easing, repetition, alternation, and custom interpolation.
 
 Tracks and interpolates a list of values dynamically over a specified duration.
 
@@ -44,7 +44,7 @@ AnimatedValue(
 
 | Attribute | Description |
 |------------|--------------|
-| `.values` | List of [`DynamicValue`](../DynamicValue) objects being animated. |
+| `.values` | List of [`DynamicValue`](DynamicValue) objects being animated. |
 | `.duration` | Total animation duration (ms). |
 | `.interpolation` | Type of easing used. |
 | `.interpolationStep` | Method reference to the current easing function. |
@@ -81,9 +81,9 @@ Each easing function clamps `t` between 0–1 and returns an interpolated value 
 | `easeIn(start, end, t)` | Ease-in interpolation. |
 | `easeOut(start, end, t)` | Ease-out interpolation. |
 | `easeInOut(start, end, t)` | Smoothstep-like cubic easing. |
-| `updateValues()` | Resolves `.value` of all [`DynamicValue`](../DynamicValue) items before interpolation. |
+| `updateValues()` | Resolves `.value` of all [`DynamicValue`](DynamicValue) items before interpolation. |
 | `interpolate(t)` | Computes and stores interpolated value at normalized time `t`. |
-| `resolveValue()` | Core update step — advances animation, handles repeats, direction, and callbacks. |
+| `resolveValue()` | Advances animation, handles repeats, direction, and callbacks. |
 | `updateRestingPos()` | Determines resting position when animation is idle. |
 | `trigger(reverse=False, repeats=0, alternate=False, delay=0)` | Starts or restarts the animation. |
 | `terminate()` | Immediately stops the animation and sets final resting position. |
