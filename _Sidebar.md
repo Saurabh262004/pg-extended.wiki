@@ -1,8 +1,8 @@
 ## Wiki Contents
 
-- [Types](Types)
-
 - [Home](Home)
+
+- [Types](Types)
 
 - [DynamicValue](DynamicValue)
 
