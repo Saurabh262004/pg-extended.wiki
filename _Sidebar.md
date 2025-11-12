@@ -1,10 +1,13 @@
 ## Wiki Contents
 
+- [Types](Types)
+
 - [Home](Home)
 
 - [DynamicValue](DynamicValue)
 
 - [AnimatedValue](AnimatedValue)
 
-- [Types](Types)
+- [Section](Section)
+
 ---
