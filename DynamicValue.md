@@ -6,7 +6,7 @@ Tracks and resolves values dynamically from various sources into `.value`.
 
 ---
 
-## Table of Contents
+## Contents
 - [Initialization](#1-initialization)
 - [Attributes](#2-attributes)
 - [Methods](#3-methods)
