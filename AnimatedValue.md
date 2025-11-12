@@ -95,13 +95,12 @@ Each easing function clamps `t` between 0–1 and returns an interpolated value 
 ## 5. Examples
 
 ```python
-from pg_extended.Core.DynamicValue import DynamicValue
 from pg_extended.Core.AnimatedValue import AnimatedValue
 import time
 
-# Two static values to interpolate between
-v1 = DynamicValue(0)
-v2 = DynamicValue(100)
+# Two static values to interpolate between. These can also be DynamicValues or AnimatedValues.
+v1 = 0
+v2 = 100
 
 # Create a linear animation over 2 seconds
 anim = AnimatedValue([v1, v2], duration=2000, interpolation='linear')
@@ -111,40 +110,9 @@ anim.trigger()
 
 # Simulate an update loop
 while anim.animStart is not None:
-    anim.resolveValue()
-    print(round(anim.value, 2))
-    time.sleep(0.1)
-```
-
-### Example : Ease Out Animation
-
-```python
-anim = AnimatedValue([DynamicValue(0), DynamicValue(300)], duration=1500, interpolation='easeOut')
-anim.trigger()
-```
-
-### Example : Alternating Infinite Animation
-
-```python
-anim = AnimatedValue([DynamicValue(0), DynamicValue(100)], duration=1000)
-anim.trigger(alternate=True, repeats=-1)
-```
-
-### Example : Custom Interpolation
-
-```python
-def bounceEase(start, end, t):
-    # A simple bounce effect
-    return start + (end - start) * abs((t * 2 % 2) - 1)
-
-anim = AnimatedValue(
-    [DynamicValue(0), DynamicValue(1)],
-    duration=1000,
-    interpolation='custom',
-    customInterpolation=bounceEase
-)
-
-anim.trigger()
+  anim.resolveValue()
+  print(round(anim.value))
+  time.sleep(0.1)
 ```
 
 ---
