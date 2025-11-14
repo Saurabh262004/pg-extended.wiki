@@ -1,4 +1,4 @@
-### Welcome to the pg-extended wiki!
+## Welcome to the pg-extended wiki!
 
 - [Home](Home)
 - [Types](Types)
